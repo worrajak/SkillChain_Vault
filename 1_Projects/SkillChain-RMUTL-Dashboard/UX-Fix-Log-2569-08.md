@@ -36,7 +36,9 @@ related: [[SkillChain-UX-Critique-2569-08]], [[SkillChain-UX-Research-Plan-2569]
 | `ca619a1` | ถอน `68ae2d3` ออก |
 | `b91d184` | trigger เก็บข้อมูลโปรไฟล์ + ล้างไฟล์ SQL ที่ตกรุ่น |
 | `d0673e4` | NULLIF fallback ชื่อ · SQL แก้บัญชีอาจารย์ |
-| `4b76469` | `<SelectValue />` 15 จุด (branch `fix/select-labels`) |
+| `4b76469` | `<SelectValue />` 15 จุด — merge เข้า main แล้ว |
+| `9656286` | ESLint rule ห้าม `<SelectValue />` เปล่า — ดักบั๊กชนิดนี้ถาวร |
+| `32a5dd1` | navbar แสดงสถานะ login (เดิมโชว์ปุ่ม "เข้าสู่ระบบ" ตลอด) |
 
 ## บทเรียน
 
@@ -59,12 +61,21 @@ Turbopack เลือก workspace root ผิดเป็น folder แม่ 
 tree จนเครื่องดับ → **ห้ามรัน dev server บนเครื่องนี้** ใช้ `npm run build`
 ตรวจแทน (รันแล้วจบ ไม่ค้าง watcher)
 
+**บั๊กที่ซ่อนอยู่ในช่องว่างระหว่าง component** — navbar ไม่เคยเช็ค auth เลย
+แต่ `TrpbBalance` ที่วางอยู่ข้างกันดึง user เอง จึงเกิดภาพขัดกัน: badge รู้ว่า
+login แล้ว แต่ปุ่มยังบอก "เข้าสู่ระบบ" · รอดสายตามานานเพราะ navbar ซ่อนตัวใน
+หน้า dashboard ทุก role โผล่เฉพาะหน้ากลาง ๆ (`/profile` `/jobs` `/training`
+`/verify` `/wallet`) · `UserMenu` ที่ต้องใช้มีอยู่แล้ว แค่ไม่ได้ถูกต่อ
+
+**แก้ instance ไม่พอ ต้องกัน class** — หลังไล่แก้ `<SelectValue />` ครบ 15 จุด
+เพิ่ม ESLint `no-restricted-syntax` ห้ามเขียนแบบนั้นอีก การตรวจด้วยตายืนยันได้
+แค่จุดที่มีอยู่ตอนนั้น rule ดักจุดที่ 16 ที่ยังไม่เกิด
+
 ## ค้างอยู่
 
 | งาน | เหตุผลที่ยังไม่ทำ |
 |---|---|
-| merge `fix/select-labels` | รอ preview / ตัดสินใจ |
-| วิทยาเขต 40 บัญชี | กู้ไม่ได้ · ต้องให้ผู้ใช้ยืนยัน · หน้าโปรไฟล์ยังแก้ไม่ได้ |
+| วิทยาเขต 40 บัญชี | กู้ไม่ได้ · ต้องให้ผู้ใช้ยืนยัน · หน้า `/profile/edit` มีแค่ชื่อกับเบอร์โทร ต้องเพิ่มช่องวิทยาเขตก่อน |
 | `teacher_id_card` อาจารย์ 2 ท่าน | ต้องกรอกเอง |
 | auto-verify `@rmutl.ac.th` | P0 ยังไม่เริ่ม |
 | fake-button chips หน้า employer | P0 ยังไม่เริ่ม |
