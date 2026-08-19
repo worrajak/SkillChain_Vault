@@ -63,15 +63,27 @@ Trigger `on_auth_user_created` insert เพียง 9 คอลัมน์ �
 
 ### สิ่งที่แก้แล้ว
 
-- `994849b` · `93716da` — dropdown แสดงชื่อไทย + การ์ดเลือกบทบาท
-- `supabase/2026-08-19-signup-trigger-keep-profile-fields.sql` — trigger เก็บครบ + NULLIF
-- `supabase/2026-08-19-fix-teacher-roles.sql` — แก้บัญชีอาจารย์ 2 ท่าน + ปิดบัญชีซ้ำ
+| commit / ไฟล์ | แก้อะไร |
+|---|---|
+| `994849b` · `93716da` | dropdown บทบาทแสดงชื่อไทย + การ์ดเลือกบทบาทพร้อมคำอธิบาย |
+| `4b76469` | `<SelectValue />` ที่เหลือทั้ง 15 จุดใน 8 ไฟล์ |
+| `supabase/2026-08-19-signup-trigger-keep-profile-fields.sql` | trigger เก็บข้อมูลครบ + NULLIF ทุกชั้นของ fallback ชื่อ |
+| `supabase/2026-08-19-fix-teacher-roles.sql` | บัญชีอาจารย์ 2 ท่าน + ปิดบัญชีซ้ำ (รันแล้ว ยืนยันผลแล้ว) |
+
+**วิธีป้องกันไม่ให้เกิดซ้ำ** — ย้าย label map ไปรวมที่ `src/types/database.ts`
+ข้าง `CAMPUS_LABELS` เดิม: `JOB_TYPE_LABELS` · `JOB_CATEGORY_LABELS` ·
+`USER_ROLE_LABELS` · `DISPUTE_RESOLUTION_LABELS` แต่ละตัวมี getter ที่ fallback
+เป็นค่าดิบ ทั้ง trigger และรายการตัวเลือก render จาก map เดียวกัน จึงไม่มีทาง
+ไม่ตรงกันอีก และแก้คำเรียกครั้งเดียวมีผลทุกที่
 
 ### สิ่งที่ยังไม่แก้
 
-- `<SelectValue />` อีก 15 จุด — รากเดียวกัน กระจายใน 8 ไฟล์ หนักสุดคือ `new-job-form.tsx` ที่ผู้ว่าจ้างเห็น `PAID` / `electrical` แทนชื่อไทย
-- วิทยาเขตของ 40 บัญชี — ต้องให้ผู้ใช้ยืนยันเอง
-- `teacher_id_card` ของอาจารย์ 2 ท่าน
+- **วิทยาเขตของ 40 บัญชี** — ทุกคนเป็น `huaykaew` กู้จาก metadata ไม่ได้
+  เพราะผู้ใช้ส่งค่านั้นมาจริง ต้องให้ยืนยันเอง · หน้าโปรไฟล์ตอนนี้แก้ได้แค่ชื่อ
+  ต้องเปิดช่องวิทยาเขตก่อน
+- **`teacher_id_card`** ของอาจารย์ 2 ท่าน — ตอนสมัครเลือกเป็นนักศึกษา
+  ฟอร์มจึงไม่ได้ถาม
+- **Auto-verify `@rmutl.ac.th`** — ยังเป็นแค่ hint ในฟอร์ม ยังไม่ verify จริง
 
 ---
 
@@ -311,7 +323,7 @@ Trigger `on_auth_user_created` insert เพียง 9 คอลัมน์ �
 |---|---|---|
 | Fixed pixel `text-[9|10|11px]` (banned per CLAUDE.md) | 30+ จุด: `page.tsx:106,117,133,210` · `wallet/page.tsx:103,138,159` · `donor/audit:66` · project-staff/* | เปลี่ยนเป็น `text-[0.65rem]` / `text-[0.72rem]` |
 | Blockchain jargon leak (wallet addr, tx hash) | `student/wallet:69` · `student/profile:197` · `admin/approvals:76` (toast) · `jobs/[id]:178` (public) · `donor/audit:66` | ซ่อนใต้ "รายละเอียดขั้นสูง" · แสดง label แทน (เช่น "เชื่อมต่อกระเป๋าแล้ว ✓") |
-| Status label dictionary ซ้ำ 6+ ไฟล์ | `student/dashboard:46-55` · `employer/dashboard:14-26` · `employer/jobs:13-36` · `admin/jobs:60-72` · `jobs/[id]:13-22` · `student/jobs/[id]:25-33` | สร้าง `src/lib/job-status.ts` — single source · translate function |
+| ~~Status label dictionary ซ้ำ 6+ ไฟล์~~ · **บางส่วนแก้แล้ว** `4b76469` | `student/dashboard:46-55` · `employer/dashboard:14-26` · `employer/jobs:13-36` · `admin/jobs:60-72` · `jobs/[id]:13-22` · `student/jobs/[id]:25-33` | label ของ job type / category / role / dispute ย้ายเข้า `src/types/database.ts` แล้ว · **เหลือ job status label** ที่ยังซ้ำ 6 ไฟล์ ควรย้ายตามไปที่เดียวกัน |
 | Duplicate register pages | `/register` (มี PDPA) vs `/register-trainee` (ไม่มี PDPA) | รวม 1 หน้า · role selection ตัดสิน field ที่เห็น |
 | Admin/wallets inline edit base58 | `admin/wallets/page.tsx` — พิมพ์ผิด → เงินสูญ | ต้อง confirm 2 ครั้ง · validate base58 client-side · show first/last 6 chars only |
 | Admin/users 4-icon toolbar ไม่มี label | `admin/users:258-286` — activate & delete ติดกัน misclick ได้ | เพิ่ม label text · ย้าย delete เข้า overflow menu · confirm 2 step |

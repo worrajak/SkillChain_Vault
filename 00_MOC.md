@@ -15,6 +15,7 @@ updated: 2026-06-09
 ## 🎯 1_Projects (active)
 
 - [[SkillChain-RMUTL-Dashboard-Brief]] — เป้าหมาย + checklist + deliverables ของโครงการหลัก
+- [[UX-Fix-Log-2569-08]] — 🆕 บันทึกงานแก้ UX + บั๊ก production · commit log · บทเรียน · งานค้าง
 
 ## 🏠 2_Areas (ongoing)
 
@@ -54,6 +55,7 @@ updated: 2026-06-09
 | 📌 ดูข้อเสนอ ง.9 (งบ + KPI) | [[SkillChain-NgKao9-Proposal]] |
 | ดู Tech Stack | [[SkillChain-Architecture-Overview]] |
 | ดู decision history | [[SkillChain-Decision-Log]] |
+| ดูงานที่ค้าง + บทเรียน | [[UX-Fix-Log-2569-08]] |
 | ดู TOR (ใต้ร่มฯ) | [[TOR-Royal-Project-2569]] |
 | Codebase | `~/Dropbox/.../SkillChain_RMUTL/skillchain-web3/` |
 | Production | https://skillchain-rmutl.vercel.app |
