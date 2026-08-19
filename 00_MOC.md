@@ -29,12 +29,15 @@ updated: 2026-06-09
 - [[SkillChain-Decision-Log]] — ตัดสินใจ design + เหตุผลแต่ละครั้ง
 - [[TOR-Royal-Project-2569]] — ToR ของกลุ่มใต้ร่มฯ ที่อ้างอิงใน acceptance doc
 - [[PromptPay-Integration-Plan]] — Phase 1-4 roadmap · stack + cost analysis
+- [[SkillChain-UX-Critique-2569-08]] — 🆕 ตรวจ UX จาก live site · 6 P0 + 12 P1 + fix priority
+- [[SkillChain-UX-Research-Plan-2569]] — 🆕 usability test 15 คน · task script · metrics · budget
 
 ### Refs
 - `3_Resources/Refs/Source-Docs/` — 🆕 ต้นฉบับ docx/doc (MasterPlan, ง.9 × 2, acceptance, documents)
 - `3_Resources/Refs/Screenshots/` — ภาพ UI ที่ capture ตอนทำ deliverables
 - `3_Resources/Refs/Screenshots/Acceptance-Photos/` — 🆕 รูปงานตรวจรับ 7 ใบ
 - `3_Resources/Refs/Deliverables/` — pptx pitch deck · docx acceptance · PDF guides
+- `3_Resources/Refs/UX-Redesign/` — 🆕 wireframe หน้า Landing + Register ที่ออกแบบใหม่ (HTML)
 
 ## 📦 4_Archives
 

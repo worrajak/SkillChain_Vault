@@ -1,0 +1,1209 @@
+<title>SkillChain Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+  :root {
+    --paper:       #F6F5F0;
+    --paper-2:     #ECEAE2;
+    --border:      #D6D3CA;
+    --ink:         #111614;
+    --muted:       #6E7770;
+    --pine:        #0E4933;
+    --pine-2:      #16603F;
+    --brass:       #C68A2E;
+    --brass-2:     #F3E5C4;
+    --slate:       #3C6A97;
+    --danger:      #9E3A2B;
+    --success:     #4F7C4A;
+    --annotate:    #E1571C;
+    --shadow:      0 1px 2px rgba(17,22,20,.05), 0 8px 24px -12px rgba(17,22,20,.12);
+    --serif:       'Noto Serif Thai', 'Sarabun', 'IBM Plex Serif', Georgia, serif;
+    --sans:        'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:        'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:     #0E1210;
+      --paper-2:   #171C19;
+      --border:    #2A302B;
+      --ink:       #ECEAE2;
+      --muted:     #8B948C;
+      --pine:      #57B78A;
+      --pine-2:    #7DCFA5;
+      --brass:     #E5B45C;
+      --brass-2:   #3B2E14;
+      --slate:     #7AA6D0;
+      --danger:    #E88670;
+      --success:   #8FBF85;
+      --annotate:  #FF8A4C;
+      --shadow:    0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:     #0E1210;
+    --paper-2:   #171C19;
+    --border:    #2A302B;
+    --ink:       #ECEAE2;
+    --muted:     #8B948C;
+    --pine:      #57B78A;
+    --pine-2:    #7DCFA5;
+    --brass:     #E5B45C;
+    --brass-2:   #3B2E14;
+    --slate:     #7AA6D0;
+    --danger:    #E88670;
+    --success:   #8FBF85;
+    --annotate:  #FF8A4C;
+    --shadow:    0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  /* ============= PITCH ============= */
+  .pitch {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px 40px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: end;
+  }
+  .pitch__eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .pitch__title {
+    font-size: clamp(40px, 6vw, 68px);
+  }
+  .pitch__title em {
+    font-style: italic;
+    color: var(--pine);
+    font-family: var(--serif);
+    font-weight: 500;
+  }
+  .pitch__lede {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 55ch;
+    margin-top: 24px;
+  }
+  .pitch__meta {
+    border-left: 3px solid var(--brass);
+    padding: 4px 0 4px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .pitch__meta b {
+    color: var(--ink);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--serif);
+    font-size: 18px;
+  }
+
+  /* ============= SECTION ============= */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--brass);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: 32px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-left: auto;
+    max-width: 40ch;
+    text-align: right;
+  }
+
+  /* ============= MOCKUP FRAME ============= */
+  .frame {
+    position: relative;
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .frame__chrome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border);
+  }
+  .frame__url {
+    margin-left: 12px;
+    background: var(--paper-2);
+    padding: 4px 10px;
+    border-radius: 3px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .frame__inner {
+    background: var(--paper);
+    padding: 0;
+  }
+
+  /* ============= NEW LANDING ============= */
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand__mark {
+    width: 28px; height: 28px;
+    background: var(--pine);
+    color: var(--paper);
+    display: grid; place-items: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 2px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    line-height: 1;
+    transition: transform .1s ease, background .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--pine);
+    color: #F5F5F1;
+  }
+  .btn-primary:hover { background: var(--pine-2); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-brass {
+    background: var(--brass);
+    color: #1A1200;
+  }
+  .btn-lg { padding: 14px 24px; font-size: 15px; }
+
+  .landing-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    padding: 72px 40px 40px;
+    align-items: center;
+  }
+  .landing-hero__eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 20px;
+  }
+  .landing-hero__title {
+    font-size: 52px;
+    line-height: 1.05;
+  }
+  .landing-hero__title em {
+    font-style: italic;
+    color: var(--pine);
+    font-weight: 500;
+  }
+  .landing-hero__lede {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 48ch;
+    margin: 20px 0 32px;
+  }
+  .landing-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .landing-hero__aside {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .status-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--success);
+    text-transform: uppercase;
+  }
+  .status-live::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent);
+  }
+  .aside-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .aside-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .aside-list li {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .aside-list li:last-child { border: none; padding: 0; }
+  .aside-list b {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--pine);
+  }
+
+  /* ============= JOB CARDS ============= */
+  .jobs-section {
+    padding: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .jobs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+  }
+  .jobs-header h3 {
+    font-size: 24px;
+  }
+  .jobs-header a {
+    color: var(--pine);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .job-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .job-card:hover {
+    border-color: var(--pine);
+    transform: translateY(-2px);
+  }
+  .job-card__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 4px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .pill-volunteer { background: var(--brass-2); color: #6B4915; }
+  .pill-paid { background: color-mix(in srgb, var(--pine) 15%, transparent); color: var(--pine); }
+  .pill-training { background: color-mix(in srgb, var(--slate) 15%, transparent); color: var(--slate); }
+  .pill-status { background: var(--paper-2); color: var(--muted); border: 1px solid var(--border); }
+  .job-card__title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .job-card__meta {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .job-card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .job-card__pay {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .job-card__applicants {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* ============= REGISTER ============= */
+  .register-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 640px;
+  }
+  .register-side {
+    background: var(--pine);
+    color: #F5F5F1;
+    padding: 56px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .register-side h2 {
+    color: #F5F5F1;
+    font-size: 32px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.2;
+  }
+  .register-side p {
+    color: color-mix(in srgb, #F5F5F1 75%, transparent);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step__num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: color-mix(in srgb, #F5F5F1 15%, transparent);
+    color: #F5F5F1;
+    display: grid; place-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step.is-active .step__num {
+    background: var(--brass);
+    color: #1A1200;
+  }
+  .step__label {
+    font-size: 14px;
+    color: color-mix(in srgb, #F5F5F1 75%, transparent);
+  }
+  .step.is-active .step__label {
+    color: #F5F5F1;
+    font-weight: 600;
+  }
+  .register-side__mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, #F5F5F1 60%, transparent);
+  }
+
+  .register-form {
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .form-title {
+    font-size: 28px;
+    margin: 4px 0 6px;
+  }
+  .form-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .role-picker {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .role {
+    border: 1.5px solid var(--border);
+    background: var(--paper);
+    padding: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .role:hover { border-color: var(--pine); }
+  .role.is-selected {
+    border-color: var(--pine);
+    background: color-mix(in srgb, var(--pine) 8%, var(--paper));
+  }
+  .role__title {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .role__desc {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .field label span {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 11px;
+  }
+  .field select, .field input {
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .field select:focus, .field input:focus {
+    outline: 2px solid color-mix(in srgb, var(--pine) 40%, transparent);
+    outline-offset: -1px;
+    border-color: var(--pine);
+  }
+  .helper {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .form-actions .btn { flex: 1; justify-content: center; }
+  .form-back {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 4px;
+  }
+  .validation-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: color-mix(in srgb, var(--success) 8%, transparent);
+    border-left: 3px solid var(--success);
+    border-radius: 2px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .validation-note b { color: var(--success); }
+
+  /* ============= ANNOTATION BADGES ============= */
+  .anno {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper);
+    color: var(--annotate);
+    border: 1.5px solid var(--annotate);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: var(--shadow);
+    z-index: 3;
+    pointer-events: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .anno__id {
+    background: var(--annotate);
+    color: var(--paper);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+  }
+  .anno-1 { top: 100px; right: 40px; }
+  .anno-2 { top: 260px; left: 60px; }
+  .anno-3 { top: 380px; right: 80px; }
+  .anno-4 { bottom: 60px; left: 40px; }
+  .anno-5 { top: 40px; left: 40%; }
+  .anno-r1 { top: 30px; right: 40px; }
+  .anno-r2 { top: 190px; left: 55%; }
+  .anno-r3 { bottom: 90px; right: 40px; }
+
+  /* ============= NOTES / TOKENS ============= */
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .fix-list {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .fix-list h4 {
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--annotate);
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .fix-list ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: fix;
+  }
+  .fix-list li {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .fix-list li:last-child { border: none; }
+  .fix-list li::before {
+    counter-increment: fix;
+    content: counter(fix);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--annotate);
+    background: var(--paper);
+    border: 1.5px solid var(--annotate);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    align-self: start;
+  }
+  .fix-list b { font-weight: 700; color: var(--ink); }
+
+  /* ============= TOKENS ============= */
+  .tokens {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+  }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .swatch__color {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .swatch__name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .swatch__hex {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .type-samples {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .type-sample {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  .type-sample:first-child { border: none; padding-top: 0; }
+  .type-sample__label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .type-display { font-family: var(--serif); font-size: 32px; font-weight: 700; line-height: 1.15; }
+  .type-italic { font-family: var(--serif); font-size: 24px; font-style: italic; font-weight: 500; color: var(--pine); }
+  .type-body { font-family: var(--sans); font-size: 16px; }
+  .type-mono { font-family: var(--mono); font-size: 14px; color: var(--pine); }
+
+  footer {
+    max-width: 1200px;
+    margin: 40px auto 60px;
+    padding: 40px 32px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  footer h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .pitch { grid-template-columns: 1fr; padding-top: 48px; }
+    .landing-hero { grid-template-columns: 1fr; padding: 40px 24px; }
+    .landing-hero__title { font-size: 36px; }
+    .jobs-grid { grid-template-columns: 1fr; }
+    .register-page { grid-template-columns: 1fr; }
+    .register-side { padding: 40px 28px; }
+    .register-form { padding: 40px 28px; }
+    .before-after { grid-template-columns: 1fr; }
+    .tokens { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: repeat(3, 1fr); }
+    .anno { display: none; }
+    .section-head { flex-wrap: wrap; }
+    .section-sub { text-align: left; margin-left: 0; }
+  }
+</style>
+
+<div class="pitch">
+  <div>
+    <div class="pitch__eyebrow">SkillChain RMUTL · UX Redesign · 2569-08-19</div>
+    <h1 class="pitch__title">
+      หน้าเว็บที่ทำให้<br>
+      <em>ผู้ใช้กล้าเริ่ม</em> ไม่ใช่ที่ทำให้ผู้ใช้งง
+    </h1>
+    <p class="pitch__lede">
+      โครงการต้องได้นักศึกษา 20 คน สมัครเสร็จภายใน ก.ย. 2569 —
+      หน้าปัจจุบันมีจุด drop-off 4 จุดที่สกัดผู้ใช้ก่อนกดปุ่มแรกด้วยซ้ำ
+      นี่คือข้อเสนอออกแบบใหม่ 2 หน้าแรก (Landing + Register) ที่แก้ทั้ง 4 จุด
+    </p>
+  </div>
+  <div class="pitch__meta">
+    <b>ขอบเขตนี้</b>
+    2 หน้า × 2 breakpoint · design tokens · annotated fixes อ้างอิงกลับไปยัง
+    <em>[[SkillChain-UX-Critique-2569-08]]</em>
+    <br><br>
+    <b>ผู้อ่าน</b>
+    หัวหน้าโครงการ · ทีมพัฒนา · กรรมการตรวจรับ ปี 2569
+  </div>
+</div>
+
+<!-- ============= LANDING ============= -->
+<section>
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Landing — หน้าแรกที่ตอบว่า "ทำอะไรได้"</h2>
+    <p class="section-sub">
+      เดิม: banner ม่วง + สถิติเรียง 6 ค่า (0, 0, 0 ต่อกัน) + งานเลยกำหนดเป็น Top 1<br>
+      ใหม่: 2 CTA ตามบทบาท · สถิติที่ผ่านตัวกรอง · งานจริงที่ยัง OPEN
+    </p>
+  </div>
+
+  <div class="frame">
+    <div class="frame__chrome">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="frame__url">skillchain-rmutl.vercel.app</span>
+    </div>
+    <div class="frame__inner" style="position:relative">
+      <span class="anno anno-1"><span class="anno__id">A1</span> CTA ตามบทบาท (แทน login/register มุมขวา)</span>
+      <span class="anno anno-2"><span class="anno__id">A2</span> Stats ที่ผ่านตัวกรอง — ไม่แสดง 0</span>
+      <span class="anno anno-3"><span class="anno__id">A3</span> งาน OPEN เท่านั้น เรียง 3 การ์ด</span>
+
+      <nav class="site-nav">
+        <a class="brand" href="#"><span class="brand__mark">SC</span>SkillChain · มทร.ล้านนา</a>
+        <div class="nav-links">
+          <a href="#">งาน</a>
+          <a href="#">หลักสูตรอบรม</a>
+          <a href="#">ตรวจสอบใบรับรอง</a>
+          <a href="#">เกี่ยวกับ</a>
+        </div>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="#">เข้าสู่ระบบ</a>
+        </div>
+      </nav>
+
+      <div class="landing-hero">
+        <div>
+          <div class="landing-hero__eyebrow">ระบบจ้างช่างนักศึกษา · Pilot 2569</div>
+          <h2 class="landing-hero__title">จ้างช่าง<em>นักศึกษา</em><br>โปร่งใส ตรวจสอบได้</h2>
+          <p class="landing-hero__lede">
+            ระบบกลางของ มทร.ล้านนา — เชื่อมงานซ่อมบำรุงในมหาวิทยาลัยกับนักศึกษาช่างที่พร้อมทำงาน
+            บันทึกผลงาน คะแนน และใบรับรองที่ตรวจสอบได้
+          </p>
+          <div class="landing-cta">
+            <a class="btn btn-primary btn-lg" href="#">ฉันเป็นนักศึกษา · เริ่มรับงาน →</a>
+            <a class="btn btn-ghost btn-lg" href="#">ต้องการจ้างช่าง</a>
+          </div>
+        </div>
+
+        <aside class="landing-hero__aside">
+          <span class="status-live">Pilot · เปิดรับสมัคร</span>
+          <div class="aside-title">สถานะโครงการวันนี้</div>
+          <ul class="aside-list">
+            <li><span>นักศึกษาช่างในระบบ</span><b>25 คน</b></li>
+            <li><span>งานที่กำลังเปิดรับ</span><b>3 งาน</b></li>
+            <li><span>ผู้ว่าจ้างในระบบ</span><b>2 หน่วยงาน</b></li>
+          </ul>
+          <p class="helper" style="margin:8px 0 0">
+            พร้อมเปิดรับ 20 นักศึกษา · 30 งาน ตลอด เม.ย.–ก.ย. 2569
+          </p>
+        </aside>
+      </div>
+
+      <div class="jobs-section">
+        <div class="jobs-header">
+          <div>
+            <h3>งานที่กำลังเปิดรับ</h3>
+            <p class="helper" style="margin-top:4px">เรียงตามค่าจ้าง + วันปิดรับที่ใกล้ที่สุด</p>
+          </div>
+          <a href="#">ดูงานทั้งหมด →</a>
+        </div>
+        <div class="jobs-grid">
+          <a class="job-card" href="#">
+            <div class="job-card__head">
+              <span class="pill pill-paid">งานจ้าง</span>
+              <span class="pill pill-status">ปิดรับ 22 ส.ค.</span>
+            </div>
+            <div class="job-card__title">ซ่อมแอร์อาคารเรียน ห้อง 302</div>
+            <div class="job-card__meta">📍 คณะวิศวกรรมศาสตร์ ห้วยแก้ว</div>
+            <div class="job-card__foot">
+              <span class="job-card__pay">฿ 800 · 1 คน</span>
+              <span class="job-card__applicants">2 สมัครแล้ว</span>
+            </div>
+          </a>
+          <a class="job-card" href="#">
+            <div class="job-card__head">
+              <span class="pill pill-volunteer">จิตอาสา</span>
+              <span class="pill pill-status">ปิดรับ 25 ส.ค.</span>
+            </div>
+            <div class="job-card__title">อบรมมุ้งลวด · โครงการหลวงหมอกจ๋าม</div>
+            <div class="job-card__meta">📍 อ.แม่อาย จ.เชียงใหม่</div>
+            <div class="job-card__foot">
+              <span class="job-card__pay">20 เหรียญขอบคุณ · 10 คน</span>
+              <span class="job-card__applicants">0/10 · ยังว่าง</span>
+            </div>
+          </a>
+          <a class="job-card" href="#">
+            <div class="job-card__head">
+              <span class="pill pill-training">ฝึกทักษะ</span>
+              <span class="pill pill-status">ปิดรับ 30 ส.ค.</span>
+            </div>
+            <div class="job-card__title">เปลี่ยนหลอด LED โรงอาหาร</div>
+            <div class="job-card__meta">📍 วิทยาเขตดอยสะเก็ด</div>
+            <div class="job-card__foot">
+              <span class="job-card__pay">มีพี่เลี้ยง · 2 คน</span>
+              <span class="job-card__applicants">1 สมัครแล้ว</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="before-after">
+    <div class="fix-list">
+      <h4>Landing · แก้อะไรบ้าง (จาก critique)</h4>
+      <ol>
+        <li><span><b>A1 · Dual CTA ตามบทบาท</b> — แทนที่ปุ่ม login/register มุมขวาบนที่ผู้ใช้ครึ่งหนึ่งมองข้าม (แก้ P0 #6)</span></li>
+        <li><span><b>A2 · ซ่อน metric ที่เป็น 0</b> — เดิม "0 งานสำเร็จ · 0 การประเมิน · 0 ใบรับรอง" ทำให้ระบบดูตาย (แก้ P0 #5)</span></li>
+        <li><span><b>A3 · Filter งาน OPEN เท่านั้น</b> — ไม่มี "เลยกำหนด" ในหน้าแรก (แก้ P0 #2)</span></li>
+        <li><span><b>ยกเลิก jargon</b> — "TRPB / TRON Nile Testnet" → "เหรียญขอบคุณ / SkillChain" ในทุก user-facing copy</span></li>
+        <li><span><b>Job card 3 ใบ ไม่ใช่ 1</b> — โชว์ความหลากหลาย (จ้าง · จิตอาสา · ฝึกทักษะ) และ social proof (2 สมัครแล้ว)</span></li>
+      </ol>
+    </div>
+    <div class="fix-list">
+      <h4>ทำไมสีนี้ ไม่ใช่ม่วงเดิม</h4>
+      <ol>
+        <li><span><b>Pine (#0E4933)</b> — สีของงานช่าง งานภาคเหนือ Lanna calm · เป็น brand primary แทน purple corporate</span></li>
+        <li><span><b>Brass (#C68A2E)</b> — โทนโลหะ เครื่องมือ พลังงาน · ใช้เฉพาะ accent (badges, CTA รอง)</span></li>
+        <li><span><b>Paper (#F6F5F0)</b> — พื้น warm off-white มี undertone เขียวเล็กน้อย · อ่านง่าย ไม่ล้าตา</span></li>
+        <li><span><b>Serif Thai</b> เป็นหัวเรื่อง — เพิ่มความเป็นทางการที่โครงการราชการต้องการ ไม่ใช่ Inter/Space Grotesk ทั่วไป</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============= REGISTER ============= -->
+<section>
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Register — แตกเป็น 4 ขั้น · ชื่อฟิลด์เป็นไทย · ปุ่มไม่เทา</h2>
+    <p class="section-sub">
+      เดิม: form 10 ช่องหน้าเดียว · dropdown แสดง <code>student</code> · ปุ่มเทา · จบด้วย "รอ admin"<br>
+      ใหม่: 4 step · label ไทย · inline validation · จบด้วย timeframe + confirmation
+    </p>
+  </div>
+
+  <div class="frame">
+    <div class="frame__chrome">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="frame__url">skillchain-rmutl.vercel.app/register</span>
+    </div>
+    <div class="frame__inner" style="position:relative">
+      <span class="anno anno-r1"><span class="anno__id">B1</span> role picker แทน dropdown enum</span>
+      <span class="anno anno-r2"><span class="anno__id">B2</span> Label ไทยทั้งหมด</span>
+      <span class="anno anno-r3"><span class="anno__id">B3</span> ปุ่มพร้อมกด · validate inline</span>
+
+      <div class="register-page">
+        <div class="register-side">
+          <div>
+            <div class="register-side__mark">SkillChain · Register</div>
+            <h2 style="margin-top:36px">มาช่วยกัน<br>ทำให้งานซ่อม<br><em>เป็นโอกาสฝึกวิชาชีพ</em></h2>
+            <p>
+              สมัครใช้ 4 ขั้นตอน ใช้เวลา 3 นาที · ตรวจสอบใน 24 ชั่วโมง
+              — เริ่มรับงานได้ทันทีที่ได้รับ email ยืนยัน
+            </p>
+            <div class="steps">
+              <div class="step is-active">
+                <span class="step__num">1</span>
+                <div>
+                  <div class="step__label">คุณเป็นใคร</div>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num">2</span>
+                <div>
+                  <div class="step__label">ข้อมูลบัญชี</div>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num">3</span>
+                <div>
+                  <div class="step__label">ข้อมูลเพิ่มเติม</div>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step__num">4</span>
+                <div>
+                  <div class="step__label">ยอมรับ PDPA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="register-side__mark">1 / 4</div>
+        </div>
+
+        <div class="register-form">
+          <div>
+            <div class="form-eyebrow">ขั้นตอน 1 จาก 4</div>
+            <h3 class="form-title">คุณเป็นใครในระบบ</h3>
+            <p class="form-sub">เลือกบทบาทที่ตรงกับสถานะปัจจุบัน — เปลี่ยนได้ภายหลัง</p>
+          </div>
+
+          <div class="role-picker">
+            <button class="role is-selected" type="button">
+              <div class="role__title">🧑‍🎓 นักศึกษาช่าง</div>
+              <div class="role__desc">รับงาน สะสมชั่วโมงฝึก และใบรับรอง</div>
+            </button>
+            <button class="role" type="button">
+              <div class="role__title">🏢 ผู้ว่าจ้าง</div>
+              <div class="role__desc">หน่วยงานใน มทร. ที่ต้องการจ้างช่าง</div>
+            </button>
+            <button class="role" type="button">
+              <div class="role__title">👩‍🏫 อาจารย์ที่ปรึกษา</div>
+              <div class="role__desc">ประเมินคุณภาพงานและออกใบรับรอง</div>
+            </button>
+            <button class="role" type="button">
+              <div class="role__title">💝 ผู้บริจาค</div>
+              <div class="role__desc">สนับสนุนกองทุนงานจิตอาสา</div>
+            </button>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>วิทยาเขต <span>ต้องเลือก</span></label>
+              <select>
+                <option>ห้วยแก้ว (เชียงใหม่)</option>
+                <option>ดอยสะเก็ด</option>
+                <option>ลำปาง</option>
+                <option>น่าน</option>
+                <option>ตาก</option>
+                <option>พิษณุโลก</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>อีเมล <span>ใช้ @rmutl.ac.th จะยืนยันอัตโนมัติ</span></label>
+              <input type="email" placeholder="เช่น somchai@rmutl.ac.th" value="worrajak@rmutl.ac.th">
+            </div>
+          </div>
+
+          <div class="validation-note">
+            <span>✓</span>
+            <div>
+              <b>ยืนยันอีเมลอัตโนมัติ</b> — เพราะเป็นบัญชี @rmutl.ac.th ไม่ต้องรอ admin
+              เข้าใช้งานได้ทันทีหลังกดสมัคร
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" type="button">ถัดไป — ข้อมูลบัญชี →</button>
+          </div>
+          <p class="helper" style="text-align:center; margin: 0">
+            มีบัญชีแล้ว? <a href="#" style="color:var(--pine);font-weight:600">เข้าสู่ระบบ</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="before-after">
+    <div class="fix-list">
+      <h4>Register · แก้อะไรบ้าง</h4>
+      <ol>
+        <li><span><b>B1 · Role picker การ์ด</b> — แทน <code>&lt;select&gt;student&lt;/select&gt;</code> ที่คนไทยไม่รู้ค่า และไม่รู้ว่าเลือกแล้วจะเจออะไรต่อ (แก้ P0 #1)</span></li>
+        <li><span><b>B2 · Label ไทย ทุกช่อง</b> — วิทยาเขตชื่อไทย · placeholder เป็นชื่อจริง ไม่ใช่ enum</span></li>
+        <li><span><b>B3 · ปุ่ม primary พร้อมกด</b> — validate inline (ไม่ disable แล้วเงียบ ๆ) เมื่อกด → บอกเหตุที่ผ่านไม่ได้ ที่ตำแหน่งของ field (แก้ P0 #3)</span></li>
+        <li><span><b>Auto-verify @rmutl.ac.th</b> — ตัด drop-off ที่รากเลย · nศ. เข้าใช้ได้ทันที (แก้ P0 #4)</span></li>
+        <li><span><b>4-step wizard</b> — form ไม่ยาว 3 หน้าจอ · progress ชัดเจน · ทำเสร็จได้ทีละส่วน</span></li>
+        <li><span><b>Success page ที่ตามได้</b> — "ถ้าเป็นอีเมล @rmutl.ac.th → 0 นาที เข้าใช้ได้ทันที · อื่น ๆ → 24 ชม. + email ยืนยัน"</span></li>
+      </ol>
+    </div>
+    <div class="fix-list">
+      <h4>เพิ่มอะไรที่ไม่มีมาก่อน</h4>
+      <ol>
+        <li><span><b>Explainer role-first</b> — บอกว่าเลือกบทบาทนี้แล้วจะเจอ workflow แบบไหน ก่อนเลือก</span></li>
+        <li><span><b>Progress steps</b> — user รู้ว่าจบตรงไหน · ไม่ตกใจกลางทาง</span></li>
+        <li><span><b>Password strength meter</b> (ไม่แสดงในภาพนี้ · อยู่ step 2) แทน "≥ 6 ตัวอักษร"</span></li>
+        <li><span><b>PDPA collapsible แต่ปุ่มเปิดใช้เสมอ</b> · เมื่อกดจึงตรวจว่าติ๊กแล้ว → inline error ที่ตำแหน่ง PDPA</span></li>
+        <li><span><b>ลิงก์ "แก้ไข role ในภายหลัง"</b> — ลด commitment barrier</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TOKENS ============= -->
+<section>
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Design tokens · palette + type</h2>
+    <p class="section-sub">
+      ทั้งสองหน้าใช้ token ชุดเดียวกัน · ทำงานทั้ง light + dark<br>
+      สามารถแทนใน <code>tailwind.config.ts</code> ของ codebase เดิมได้เลย
+    </p>
+  </div>
+
+  <div class="tokens">
+    <div>
+      <div class="palette">
+        <div class="swatch"><div class="swatch__color" style="background:#F6F5F0"></div><span class="swatch__name">paper</span><span class="swatch__hex">#F6F5F0</span></div>
+        <div class="swatch"><div class="swatch__color" style="background:#ECEAE2"></div><span class="swatch__name">paper-2</span><span class="swatch__hex">#ECEAE2</span></div>
+        <div class="swatch"><div class="swatch__color" style="background:#111614"></div><span class="swatch__name">ink</span><span class="swatch__hex">#111614</span></div>
+        <div class="swatch"><div class="swatch__color" style="background:#0E4933"></div><span class="swatch__name">pine (primary)</span><span class="swatch__hex">#0E4933</span></div>
+        <div class="swatch"><div class="swatch__color" style="background:#C68A2E"></div><span class="swatch__name">brass (accent)</span><span class="swatch__hex">#C68A2E</span></div>
+        <div class="swatch"><div class="swatch__color" style="background:#3C6A97"></div><span class="swatch__name">slate (info)</span><span class="swatch__hex">#3C6A97</span></div>
+      </div>
+      <p class="helper" style="margin-top:20px">
+        เดิม: purple-to-blue gradient (จำลอง corporate SaaS) · ใหม่: pine + brass บนพื้น paper — งานช่าง · เครื่องมือ · Lanna calm ·
+        semantic (success/danger) แยกจาก brand accent ไม่ปน
+      </p>
+    </div>
+
+    <div class="type-samples">
+      <div class="type-sample">
+        <div class="type-sample__label">Display · Noto Serif Thai 700</div>
+        <div class="type-display">จ้างช่างนักศึกษา</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample__label">Display italic 500</div>
+        <div class="type-italic">โปร่งใส ตรวจสอบได้</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample__label">Body · Sarabun 400</div>
+        <div class="type-body">ระบบกลางของ มทร.ล้านนา เชื่อมงานซ่อมบำรุงกับนักศึกษาช่างที่พร้อมทำงาน</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample__label">Data · JetBrains Mono</div>
+        <div class="type-mono">฿ 800 · 2/10 · 25 นักศึกษา</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h4>What next</h4>
+    <p style="max-width:60ch">
+      Wireframe นี้เป็น P0 slice · ตามด้วย code diff สำหรับ 3 fix แรก + UX research plan
+      สำหรับ usability test กับ นศ. 20 คนตอน pilot
+    </p>
+  </div>
+  <div style="text-align:right">
+    <p>SkillChain RMUTL · UX Redesign proposal · 2026-08-19</p>
+    <p style="font-family:var(--mono);font-size:11px">
+      โยงกลับ:
+      <a href="#" style="color:var(--pine)">[[SkillChain-UX-Critique-2569-08]]</a>
+    </p>
+  </div>
+</footer>
