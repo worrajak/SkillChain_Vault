@@ -39,6 +39,62 @@ related: [[SkillChain-UX-Critique-2569-08]], [[SkillChain-UX-Research-Plan-2569]
 | `4b76469` | `<SelectValue />` 15 จุด — merge เข้า main แล้ว |
 | `9656286` | ESLint rule ห้าม `<SelectValue />` เปล่า — ดักบั๊กชนิดนี้ถาวร |
 | `32a5dd1` | navbar แสดงสถานะ login (เดิมโชว์ปุ่ม "เข้าสู่ระบบ" ตลอด) |
+| `092d07d` | endpoint ตรวจสุขภาพ Telegram `/api/telegram/test` |
+| `c443f43` | middleware ปล่อย endpoint นั้นผ่าน (เดิมโดน redirect ไป quick-login) |
+
+---
+
+## Telegram เงียบมา 3 เดือน — สาเหตุคือ env บน Vercel ไม่ครบ
+
+### อาการ
+
+- สรุปงานค้างตอนเช้า หายตั้งแต่ **14 พ.ค.**
+- ข้อความแจ้งเตือนใด ๆ หายตั้งแต่ **5 มิ.ย.**
+- ไม่มี error ไม่มี log ระบบเดินปกติทุกอย่าง
+
+### สาเหตุ
+
+`src/lib/telegram.ts` ออกแบบให้เงียบทุกจุดที่พลาด:
+
+```ts
+if (!BOT_TOKEN || !chatId) return false;
+...
+} catch { return false; }
+```
+
+env 4 ตัวไม่เคยถูกตั้งบน Vercel เลย — `CRON_SECRET` · `TELEGRAM_BOT_TOKEN` ·
+`TELEGRAM_OWNER_CHAT_ID` · `NEXT_PUBLIC_APP_URL`
+
+**ข้อความที่เคยเห็นทั้งหมดยิงจาก localhost ตอนทดสอบ** เพราะ `.env.local` มีครบ
+production ไม่เคยส่ง Telegram ได้เลยตั้งแต่เปิดระบบ
+
+### ของแถม — `NEXT_PUBLIC_APP_URL` หายทำให้ QR พังด้วย
+
+จุดที่ fallback เป็น `?? ""` จึงได้ URL ไม่มีโดเมน สแกนแล้วไม่ไปไหน:
+
+- `api/quick-auth/pin` — QR เข้าสู่ระบบเร็ว
+- `api/checkin/qr` — QR เช็คอินหน้างาน
+- `api/invitations/[token]/redeem` — ลิงก์คำเชิญ
+- `api/cron/idle-reminders` · `lib/telegram.ts` — ปุ่ม "เปิดดูในระบบ"
+
+(บางไฟล์ fallback เป็น URL จริง จึงรอด — ไม่สม่ำเสมอกัน)
+
+### วิธีตรวจครั้งหน้า
+
+```bash
+curl -s -H "Authorization: Bearer $CRON_SECRET" \
+  "https://skillchain-rmutl.vercel.app/api/telegram/test" | python3 -m json.tool
+```
+
+เติม `?send=1` เพื่อส่งข้อความจริง · endpoint บอกว่าพังชั้นไหน (env / token / ส่ง)
+
+### บทเรียนสำคัญ
+
+**Vercel ไม่ผลัก env ใหม่เข้า deployment ที่รันอยู่** — เพิ่มหรือแก้ env แล้ว
+ต้อง redeploy เสมอ เจอติดกัน 2 รอบกว่าจะรู้
+
+**ยืนยันแล้ว 20 ส.ค. 2569 07:28** — ข้อความทดสอบเข้า Telegram สำเร็จ
+bot `@SkillChainRMUTLBot`
 
 ## บทเรียน
 
@@ -75,6 +131,8 @@ login แล้ว แต่ปุ่มยังบอก "เข้าสู�
 
 | งาน | เหตุผลที่ยังไม่ทำ |
 |---|---|
+| 🔴 **เปลี่ยน `CRON_SECRET`** | ค่าปัจจุบันถูกวางในแชทระหว่าง debug ถือว่าเปิดเผยแล้ว · ต้องเปลี่ยนทั้ง Vercel และ `.env.local` แล้ว redeploy |
+| ตรวจ env บน Vercel ให้ครบ | 4 ตัวหายโดยไม่มีใครรู้ 3 เดือน · โดยเฉพาะ key ของ PromptPay/easyslip ที่เกี่ยวกับเงินและเพิ่งขึ้น production |
 | วิทยาเขต 40 บัญชี | กู้ไม่ได้ · ต้องให้ผู้ใช้ยืนยัน · หน้า `/profile/edit` มีแค่ชื่อกับเบอร์โทร ต้องเพิ่มช่องวิทยาเขตก่อน |
 | `teacher_id_card` อาจารย์ 2 ท่าน | ต้องกรอกเอง |
 | auto-verify `@rmutl.ac.th` | P0 ยังไม่เริ่ม |
