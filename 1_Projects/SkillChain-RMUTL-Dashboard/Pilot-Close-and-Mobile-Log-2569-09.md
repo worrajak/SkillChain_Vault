@@ -78,6 +78,13 @@ related: [[UX-Fix-Log-2569-08]], [[SkillChain-NgKao9-Proposal]], [[SkillChain-UX
 
 **Dropbox ล็อก `.next`** — `rm -rf .next` ล้มด้วย `Directory not empty` ให้ลองซ้ำ 2–3 รอบ
 
+**Dropbox ย้าย object ของ git ขึ้นคลาวด์** (3 ธ.ค. 2569) — `git push` ล้มด้วย
+`fatal: mmap failed: Operation canceled` เพราะไฟล์ใน `.git` 168 ไฟล์กลายเป็น online-only
+ตรวจด้วย `find .git -type f -flags +dataless | wc -l` · แก้เฉพาะหน้าด้วย
+`find .git -type f -flags +dataless -print0 | xargs -0 cat > /dev/null` แล้ว `git fsck`
+แก้ถาวรด้วย Make available offline ที่โฟลเดอร์ หรือย้ายรีโปออกจาก Dropbox
+(เรื่องที่สามต่อจาก dev server ทำเครื่องดับ และการล็อก `.next`)
+
 ## ค้างอยู่ (ตรวจล่าสุด 25 ต.ค. 2569)
 
 | งาน | ใครทำ |
