@@ -1,6 +1,6 @@
 ---
 tags: [moc, root]
-updated: 2026-06-09
+updated: 2026-12-03
 ---
 
 > 🔄 **อัปเดตล่าสุด (2026-06-09):** Ingest MasterPlan v3 + ง.9 Proposal · เพิ่ม Source-Docs/ + Acceptance-Photos/
@@ -15,7 +15,8 @@ updated: 2026-06-09
 ## 🎯 1_Projects (active)
 
 - [[SkillChain-RMUTL-Dashboard-Brief]] — เป้าหมาย + checklist + deliverables ของโครงการหลัก
-- [[UX-Fix-Log-2569-08]] — 🆕 บันทึกงานแก้ UX + บั๊ก production · commit log · บทเรียน · งานค้าง
+- [[UX-Fix-Log-2569-08]] — บันทึกงานแก้ UX + บั๊ก production ส.ค. 2569 · commit log · บทเรียน
+- [[Pilot-Close-and-Mobile-Log-2569-09]] — 🆕 ปิดโครงการนำร่อง · ตัวเลขเทียบ KPI ง.9 · วิเคราะห์ว่าทำไมคนใช้น้อย · หน้าจัดการบนมือถือ · งานค้าง
 
 ## 🏠 2_Areas (ongoing)
 
@@ -55,7 +56,8 @@ updated: 2026-06-09
 | 📌 ดูข้อเสนอ ง.9 (งบ + KPI) | [[SkillChain-NgKao9-Proposal]] |
 | ดู Tech Stack | [[SkillChain-Architecture-Overview]] |
 | ดู decision history | [[SkillChain-Decision-Log]] |
-| ดูงานที่ค้าง + บทเรียน | [[UX-Fix-Log-2569-08]] |
+| ดูงานที่ค้าง + บทเรียน | [[Pilot-Close-and-Mobile-Log-2569-09]] |
+| ตัวเลข KPI ตอนปิดโครงการ | [[Pilot-Close-and-Mobile-Log-2569-09]] |
 | ดู TOR (ใต้ร่มฯ) | [[TOR-Royal-Project-2569]] |
 | Codebase | `~/Dropbox/.../SkillChain_RMUTL/skillchain-web3/` |
 | Production | https://skillchain-rmutl.vercel.app |

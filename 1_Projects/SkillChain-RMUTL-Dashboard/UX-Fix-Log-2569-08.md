@@ -1,7 +1,7 @@
 ---
 tags: [worklog, ux, production]
 date: 2026-08-19
-status: ทำต่อได้
+status: ต่อใน Pilot-Close-and-Mobile-Log-2569-09
 related: [[SkillChain-UX-Critique-2569-08]], [[SkillChain-UX-Research-Plan-2569]]
 ---
 
