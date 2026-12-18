@@ -1,0 +1,637 @@
+{
+ "id": "2569-12_SkillChain",
+ "title": "SOP ระบบ SkillChain มทร.ล้านนา — จากสมัครสมาชิกถึงออกใบรับรอง",
+ "subtitle": "งานซ่อมบำรุงแบบจ้างรายงาน/ทีม · ทุกบทบาท · อ่านจากโค้ดระบบจริง (skillchain-web3 · main 3ec828b) ณ 18 ธ.ค. 2569",
+ "draft": "ร่างหารือ",
+ "footer": "SkillChain RMUTL · SOP ร่างจากโค้ด · ชื่อหน้า /… คือหน้าในระบบ · (...) = ยังไม่มีข้อมูล",
+ "lanes": [
+  {
+   "id": "STU",
+   "name": "นักศึกษา",
+   "short": "นศ."
+  },
+  {
+   "id": "EMP",
+   "name": "ผู้ว่าจ้าง /\nหน่วยงานแจ้งซ่อม",
+   "short": "ผู้ว่าจ้าง"
+  },
+  {
+   "id": "STF",
+   "name": "คณะทำงาน\nใต้ร่มฯ",
+   "short": "คณะทำงาน"
+  },
+  {
+   "id": "TCH",
+   "name": "อาจารย์",
+   "short": "อาจารย์"
+  },
+  {
+   "id": "DEAN",
+   "name": "ผู้มีอำนาจ\nอนุมัติกิจกรรม",
+   "short": "ผู้อนุมัติ"
+  },
+  {
+   "id": "ADM",
+   "name": "ผู้ดูแลระบบ",
+   "short": "admin"
+  },
+  {
+   "id": "SYS",
+   "name": "ระบบอัตโนมัติ\n(แจ้งเตือน/Telegram)",
+   "short": "ระบบ"
+  }
+ ],
+ "phases": [
+  {
+   "id": "P1",
+   "name": "สมัครและยืนยันตัวตน",
+   "time": "(...) วัน"
+  },
+  {
+   "id": "P2",
+   "name": "ประกาศงานและพิจารณา",
+   "time": "(...) วัน"
+  },
+  {
+   "id": "P3",
+   "name": "สมัครรับงานและจับคู่",
+   "time": "(...) วัน"
+  },
+  {
+   "id": "P4",
+   "name": "นัดวันและปฏิบัติงาน",
+   "time": "ตามงาน"
+  },
+  {
+   "id": "P5",
+   "name": "ส่งงานและยืนยันเสร็จ",
+   "time": "(...) วัน"
+  },
+  {
+   "id": "P6",
+   "name": "ประเมิน จ่ายเงิน ใบรับรอง",
+   "time": "(...) วัน"
+  }
+ ],
+ "steps": [
+  {
+   "id": "r1",
+   "phase": "P1",
+   "lanes": [
+    "STU",
+    "EMP",
+    "TCH"
+   ],
+   "type": "start",
+   "text": "สมัครสมาชิก 4 ขั้น เลือกบทบาท วิทยาเขต ข้อมูลบัญชี ยอมรับ PDPA",
+   "ov": "สมัคร 4 ขั้น",
+   "sop": {
+    "input": "อีเมล ข้อมูลตามบทบาท",
+    "output": "บัญชีใหม่",
+    "basis": "/register",
+    "time": "3 นาที"
+   }
+  },
+  {
+   "id": "r2",
+   "phase": "P1",
+   "lane": "SYS",
+   "text": "สร้างบัญชีสถานะรอยืนยัน (PENDING) เก็บรหัส นศ./คณะ/วิทยาเขต",
+   "ov": "บัญชีรอยืนยัน",
+   "sop": {
+    "input": "ข้อมูลสมัคร",
+    "output": "skc_users · PENDING",
+    "basis": "trigger on_auth_user_created",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "r3",
+   "phase": "P1",
+   "lane": "ADM",
+   "text": "ตรวจและยืนยันผู้ใช้ ดูบทบาทให้ตรงตัวจริง (อาจารย์ต้องไม่เป็นนักศึกษา)",
+   "ov": "ยืนยันผู้ใช้",
+   "sop": {
+    "input": "รายชื่อรอยืนยัน",
+    "output": "APPROVED",
+    "basis": "/admin/approvals · /admin/users",
+    "time": "ภายใน 24 ชม. (ตามที่หน้าสมัครแจ้ง)"
+   }
+  },
+  {
+   "id": "d1",
+   "phase": "P1",
+   "lane": "ADM",
+   "type": "decision",
+   "text": "ข้อมูลและบทบาทถูกต้อง?",
+   "no": "x1"
+  },
+  {
+   "id": "x1",
+   "phase": "P1",
+   "lane": "ADM",
+   "type": "fix",
+   "branch": true,
+   "back": "r3",
+   "text": "แก้บทบาทที่ /admin/users หรือปฏิเสธแล้วแจ้งให้สมัครใหม่",
+   "sop": {
+    "basis": "/admin/users · /admin/approvals"
+   }
+  },
+  {
+   "id": "j1",
+   "phase": "P2",
+   "lane": "EMP",
+   "type": "io",
+   "text": "ลงงานใหม่ ประเภท หมวด ค่าจ้าง กำหนดส่ง",
+   "ov": "ลงงานใหม่",
+   "sop": {
+    "input": "รายละเอียดงาน รูปเครื่อง",
+    "output": "งานใหม่",
+    "basis": "/employer/jobs/new",
+    "time": "5 นาที"
+   }
+  },
+  {
+   "id": "j3",
+   "phase": "P2",
+   "lane": "STF",
+   "text": "คณะทำงานพิจารณางาน อนุมัติ/ปรับค่าจ้าง/ปฏิเสธ (งานที่คณะทำงาน/อาจารย์ลงเองข้ามขั้นนี้ เปิดรับทันที)",
+   "ov": "พิจารณางาน",
+   "sop": {
+    "input": "งาน PENDING_REVIEW",
+    "output": "OPEN / CANCELLED",
+    "basis": "/project-staff/review-jobs · /api/jobs/[id]/review-job · ข้อยกเว้น: new-job-form.tsx (isStaffCreator)",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "d3",
+   "phase": "P2",
+   "lane": "STF",
+   "type": "decision",
+   "text": "อนุมัติงาน?",
+   "no": "x2"
+  },
+  {
+   "id": "x2",
+   "phase": "P2",
+   "lane": "EMP",
+   "type": "end",
+   "branch": true,
+   "text": "ถูกปฏิเสธ (CANCELLED) แก้แล้วลงใหม่ได้",
+   "overview": true
+  },
+  {
+   "id": "j5",
+   "phase": "P2",
+   "lane": "SYS",
+   "text": "งาน OPEN ขึ้นหน้างาน แจ้ง นศ.",
+   "ov": "งานเปิดรับ",
+   "sop": {
+    "output": "skc_jobs · OPEN",
+    "basis": "/jobs · /student/jobs",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "a1",
+   "phase": "P3",
+   "lane": "STU",
+   "text": "ค้นหางานแล้วกดสมัคร",
+   "ov": "สมัครงาน",
+   "sop": {
+    "input": "งาน OPEN",
+    "output": "คำขอรับงาน",
+    "basis": "/student/jobs · /api/jobs/[id]/apply",
+    "time": "1 นาที"
+   }
+  },
+  {
+   "id": "a2",
+   "phase": "P3",
+   "lane": "SYS",
+   "text": "บันทึกคำขอ แจ้งคณะทำงาน + Telegram",
+   "ov": "แจ้งคณะทำงาน",
+   "sop": {
+    "output": "skc_job_assignment_requests",
+    "basis": "apply route · lib/telegram.ts",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "a3",
+   "phase": "P3",
+   "lane": "STF",
+   "text": "พิจารณาคำขอรับงาน",
+   "ov": "พิจารณาผู้สมัคร",
+   "sop": {
+    "input": "คำขอรับงาน",
+    "output": "APPROVED / REJECTED",
+    "basis": "/project-staff/approvals · /api/jobs/[id]/approve",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "d4",
+   "phase": "P3",
+   "lane": "DEAN",
+   "type": "decision",
+   "text": "กิจกรรมได้รับอนุมัติแล้ว? (นำร่องปิดไว้)",
+   "no": "x3",
+   "overview": false
+  },
+  {
+   "id": "x3",
+   "phase": "P3",
+   "lane": "DEAN",
+   "branch": true,
+   "back": "a3",
+   "text": "เสนอบันทึกขออนุมัติกิจกรรม",
+   "sop": {
+    "basis": "/project-staff/gov-batches · lib/gov-sync.ts (ENFORCE_GOV_GATE)"
+   }
+  },
+  {
+   "id": "d5",
+   "phase": "P3",
+   "lane": "STF",
+   "type": "decision",
+   "text": "ระดับทักษะถึงที่งานกำหนด?",
+   "no": "x4"
+  },
+  {
+   "id": "x4",
+   "phase": "P3",
+   "lane": "STU",
+   "type": "fix",
+   "branch": true,
+   "back": "a1",
+   "text": "ไม่ผ่านระดับ เลือกงานฝึกทักษะ",
+   "sop": {
+    "basis": "checkTierAccess · approve route"
+   }
+  },
+  {
+   "id": "a4",
+   "phase": "P3",
+   "lane": "SYS",
+   "text": "ASSIGNED คนแรกเป็นหัวหน้าทีม แจ้งทุกฝ่าย",
+   "ov": "จับคู่แล้ว",
+   "sop": {
+    "output": "ASSIGNED · skc_job_workers (LEAD/WORKER)",
+    "basis": "approve route",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "w1",
+   "phase": "P4",
+   "lanes": [
+    "STU",
+    "EMP"
+   ],
+   "text": "เสนอและยืนยันวันทำงานระหว่าง นศ. กับผู้ว่าจ้าง",
+   "ov": "นัดวันทำงาน",
+   "sop": {
+    "input": "งาน ASSIGNED",
+    "output": "วันเริ่ม-สิ้นสุด",
+    "basis": "/student/jobs/[id] · /api/jobs/[id]/schedule",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "w2",
+   "phase": "P4",
+   "lane": "SYS",
+   "text": "งานเป็น IN_PROGRESS แจ้งทั้งสองฝ่ายว่าเริ่มงาน",
+   "ov": "เริ่มงาน",
+   "sop": {
+    "output": "IN_PROGRESS",
+    "basis": "schedule route",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "w3",
+   "phase": "P4",
+   "lane": "STU",
+   "type": "hw",
+   "text": "ปฏิบัติงานหน้างาน ถ่ายรูปความคืบหน้า",
+   "ov": "ทำงานหน้างาน",
+   "sop": {
+    "input": "เครื่องมือ วัสดุ",
+    "output": "รูปความคืบหน้า",
+    "basis": "/student/jobs/[id]",
+    "time": "ตามงาน"
+   }
+  },
+  {
+   "id": "s1",
+   "phase": "P5",
+   "lane": "STU",
+   "type": "io",
+   "text": "ส่งงาน แนบรูปงานเสร็จ ≥ 1 รูป",
+   "ov": "ส่งงาน",
+   "sop": {
+    "input": "รูปงานเสร็จ",
+    "output": "SUBMITTED",
+    "basis": "/api/jobs/[id]/submit",
+    "time": "ทันทีหลังเสร็จ"
+   }
+  },
+  {
+   "id": "s2",
+   "phase": "P5",
+   "lane": "SYS",
+   "text": "แจ้งผู้ว่าจ้าง/ผู้กำกับ + สรุป 09:00",
+   "ov": "แจ้งรอยืนยัน",
+   "sop": {
+    "basis": "submit route · /api/cron/pending-actions-summary",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "d6",
+   "phase": "P5",
+   "lane": "EMP",
+   "type": "decision",
+   "text": "งานเรียบร้อยตามที่ตกลง?",
+   "no": "x5"
+  },
+  {
+   "id": "x5",
+   "phase": "P5",
+   "lanes": [
+    "EMP",
+    "STF"
+   ],
+   "type": "fix",
+   "branch": true,
+   "back": "s1",
+   "text": "เปิดข้อพิพาท ไกล่เกลี่ย นศ. แก้งานแล้วส่งใหม่",
+   "sop": {
+    "basis": "/api/disputes · /project-staff/disputes"
+   }
+  },
+  {
+   "id": "s3",
+   "phase": "P5",
+   "lane": "EMP",
+   "text": "ผู้ว่าจ้างยืนยันงานเสร็จ",
+   "ov": "ผู้ว่าจ้างยืนยัน",
+   "sop": {
+    "input": "งาน SUBMITTED",
+    "output": "employer_confirmed",
+    "basis": "/api/jobs/[id]/confirm-completion",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "s4",
+   "phase": "P5",
+   "lane": "STF",
+   "with": "s3",
+   "text": "ผู้กำกับยืนยันงานเสร็จ",
+   "ov": "ผู้กำกับยืนยัน",
+   "sop": {
+    "input": "งาน SUBMITTED",
+    "output": "staff_confirmed",
+    "basis": "/api/jobs/[id]/confirm-completion",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "s5",
+   "phase": "P5",
+   "lane": "SYS",
+   "text": "ครบสองฝ่าย งานเป็น COMPLETED",
+   "ov": "COMPLETED",
+   "sop": {
+    "output": "COMPLETED",
+    "basis": "confirm-completion route",
+    "time": "ทันที"
+   }
+  },
+  {
+   "id": "e1",
+   "phase": "P6",
+   "lane": "TCH",
+   "text": "ประเมินงาน 4 มิติ คุณภาพ ทักษะ ตรงเวลา ดูแลเครื่องมือ",
+   "ov": "อาจารย์ประเมิน",
+   "sop": {
+    "input": "งาน SUBMITTED/COMPLETED",
+    "output": "skc_evaluations",
+    "basis": "/teacher/pending → /teacher/evaluation · /api/evaluations",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "e2",
+   "phase": "P6",
+   "lanes": [
+    "STF",
+    "ADM"
+   ],
+   "text": "ปล่อยค่าจ้าง TRPB จากผู้ว่าจ้างเข้ากระเป๋า นศ.",
+   "ov": "จ่ายค่าจ้าง",
+   "sop": {
+    "input": "งาน COMPLETED",
+    "output": "ยอด TRPB ของ นศ.",
+    "basis": "/api/jobs/[id]/release-escrow",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "e3",
+   "phase": "P6",
+   "lanes": [
+    "EMP",
+    "STU"
+   ],
+   "text": "รีวิวซึ่งกันและกัน ผู้ว่าจ้างรีวิว นศ. และ นศ. รีวิวผู้ว่าจ้าง",
+   "ov": "รีวิวสองทาง",
+   "sop": {
+    "output": "รีวิว",
+    "basis": "/api/reviews",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "d7",
+   "phase": "P6",
+   "lane": "TCH",
+   "type": "decision",
+   "text": "นศ. ผ่านเกณฑ์ออกใบรับรอง/เลื่อนระดับ?",
+   "no": "x6"
+  },
+  {
+   "id": "x6",
+   "phase": "P6",
+   "lane": "STU",
+   "branch": true,
+   "next": "z1",
+   "text": "สะสมผลงานจากงานถัดไป",
+   "overview": true
+  },
+  {
+   "id": "e4",
+   "phase": "P6",
+   "lane": "TCH",
+   "text": "ออกใบรับรองทักษะและเลื่อนระดับ นศ.",
+   "ov": "ออกใบรับรอง",
+   "sop": {
+    "input": "ผลประเมิน ผลงานสะสม",
+    "output": "skc_student_credentials · ระดับใหม่",
+    "basis": "/teacher/students · /admin/credentials",
+    "time": "(...) วัน"
+   }
+  },
+  {
+   "id": "z1",
+   "phase": "P6",
+   "lane": "ADM",
+   "type": "end",
+   "text": "งานปิดสมบูรณ์ ตรวจสอบย้อนหลังได้ที่ /verify",
+   "ov": "ปิดงาน"
+  }
+ ],
+ "facts": {
+  "title": "ลำดับสถานะงาน (skc_jobs.status)",
+  "rows": [
+   [
+    "PENDING_REVIEW",
+    "รอคณะทำงานพิจารณา"
+   ],
+   [
+    "OPEN",
+    "เปิดรับสมัคร"
+   ],
+   [
+    "ASSIGNED",
+    "จับคู่ นศ. แล้ว"
+   ],
+   [
+    "IN_PROGRESS",
+    "นัดวันแล้ว กำลังทำ"
+   ],
+   [
+    "SUBMITTED",
+    "นศ. ส่งงาน · ประเมินได้แล้ว"
+   ],
+   [
+    "COMPLETED",
+    "ยืนยันครบสองฝ่าย · จ่ายเงินได้"
+   ],
+   [
+    "CANCELLED",
+    "ปฏิเสธ/ยกเลิก"
+   ],
+   [
+    "CLOSED",
+    "ปิดด้วยมือ · ข้ามประเมินและใบรับรอง"
+   ]
+  ],
+  "bold_rows": [
+   5
+  ],
+  "rule_before": [
+   6
+  ]
+ },
+ "sop_note": "ชื่อหน้า /… คือหน้าในเว็บที่ใช้ทำขั้นนั้น · /api/… คือจุดที่ระบบเปลี่ยนสถานะ · เวลา (...) ยังไม่มีข้อตกลง",
+ "tables": [
+  {
+   "title": "ใช้บนมือถือ — แถบล่างของแต่ละบทบาท",
+   "note": "จาก src/lib/role-nav.ts ใน branch feat/mobile-role-shell (ยังไม่ merge เข้า main) · ปุ่มกลางคืองานหลักของบทบาท",
+   "columns": [
+    "บทบาท",
+    "ปุ่มกลาง",
+    "แถบล่าง 4 ช่อง",
+    "ขั้นในผังที่ทำ (เลขตามผัง)"
+   ],
+   "rows": [
+    [
+     "นักศึกษา",
+     "สแกน QR",
+     "หน้าหลัก · งาน · กระเป๋า · ฉัน",
+     "สมัคร · 6 · 10 · 12 · 13 · 20"
+    ],
+    [
+     "ผู้ว่าจ้าง",
+     "สแกน QR",
+     "หน้าหลัก · งานของฉัน · ลงงาน · ฉัน",
+     "สมัคร · 3 · 10 · ด5 · 15 · 20"
+    ],
+    [
+     "คณะทำงาน",
+     "สแกน QR",
+     "หน้าหลัก · อนุมัติ · ติดตามงาน · ฉัน",
+     "4 · ด2 · 8 · ด4 · 16 · 19"
+    ],
+    [
+     "อาจารย์",
+     "ประเมิน",
+     "หน้าหลัก · รอประเมิน · นักศึกษา · ฉัน",
+     "สมัคร · 16 (เมื่อเป็นผู้กำกับ) · 18 · ด6 · 21"
+    ],
+    [
+     "ผู้ดูแลระบบ",
+     "งาน",
+     "หน้าหลัก · ยืนยัน · ผู้ใช้ · ฉัน",
+     "2 · ด1 · 19 · ปิดงาน"
+    ],
+    [
+     "ผู้บริจาค",
+     "บริจาค",
+     "หน้าหลัก · ตรวจสอบ · ผลกระทบ · ฉัน",
+     "ดูตารางเส้นทางอื่น"
+    ]
+   ]
+  },
+  {
+   "title": "เส้นทางอื่นที่ไม่อยู่ในผังหลัก",
+   "columns": [
+    "เรื่อง",
+    "ขั้นตอนในระบบ",
+    "หน้า/API"
+   ],
+   "rows": [
+    [
+     "งานกิจกรรมกลุ่ม (ACTIVITY แบบมาก่อนได้ก่อน)",
+     "นศ. สมัครแล้วได้ที่ทันทีไม่ต้องอนุมัติ → เต็มแล้วงานเป็น ASSIGNED → วันงานสแกน QR เช็คอิน (งานเป็น IN_PROGRESS) → คณะทำงาน/อาจารย์ยืนยันการเข้าร่วม (ATTENDED) → จ่ายรายคนตามผู้เข้าร่วมจริง",
+     "/api/jobs/[id]/apply · check-in · attendance · release-escrow"
+    ],
+    [
+     "ยกเลิกงาน",
+     "ผู้ว่าจ้างยื่นคำขอยกเลิก → ระบบแจ้ง นศ. และคณะทำงาน → คณะทำงานพิจารณา",
+     "/api/jobs/[id]/cancel · /project-staff/cancellations"
+    ],
+    [
+     "ประกันงานหลังส่งมอบ",
+     "ผู้ว่าจ้างแจ้งเคลมเมื่อพบปัญหาภายหลัง → คณะทำงานติดตาม",
+     "/api/warranty-claims · /project-staff/warranty"
+    ],
+    [
+     "ผู้บริจาค",
+     "บริจาคผ่าน PromptPay → แนบสลิป → ผู้ดูแลระบบตรวจ → เข้ากองทุนใช้กับงานจิตอาสา/ยกเว้นค่าบริการ → ผู้บริจาคดูการใช้เงินได้",
+     "/donate · /api/payments · /admin/payments · /donor/audit"
+    ]
+   ]
+  }
+ ],
+ "notes": {
+  "title": "ข้อที่ต้องรู้ก่อนใช้ SOP นี้",
+  "items": [
+   "ระยะนำร่อง 2569 งาน 11 จาก 15 รายการถูกปิดเป็น CLOSED ด้วยมือ ข้ามช่วงที่ 5–6 ทั้งหมด จึงมีการประเมิน 0 และใบรับรอง 0 — รอบหน้าต้องเดินผ่าน COMPLETED ทุกงาน",
+   "งานที่คณะทำงาน อาจารย์ หรือ admin ลงเอง เปิดรับทันทีโดยไม่ผ่านการพิจารณา และผู้ลงงานเป็นผู้กำกับงานนั้น",
+   "อาจารย์ประเมินได้ตั้งแต่งานเป็น SUBMITTED ไม่ต้องรอยืนยันครบ (api/evaluations)",
+   "งานจะเป็น COMPLETED เมื่อยืนยันครบทั้งผู้ว่าจ้างและผู้กำกับ ฝ่ายเดียวไม่พอ",
+   "การตรวจอนุมัติกิจกรรมจากผู้มีอำนาจ (d4) ปิดอยู่ในระยะนำร่อง เปิดด้วย ENFORCE_GOV_GATE=true",
+   "ปล่อยค่าจ้างโหมดนำร่องเติมเงินให้ผู้ว่าจ้างอัตโนมัติถ้ายอดไม่พอ ต้องปิดก่อนใช้เงินจริง (release-escrow)",
+   "ระยะเวลาแต่ละขั้นยังไม่มีข้อตกลง ใส่ (...) ไว้ ควรกำหนดก่อนเปิดรอบใหม่",
+   "ผู้มีอำนาจอนุมัติกิจกรรมเป็นใครตามตำแหน่ง ยังไม่ได้ระบุในระบบ (...)"
+  ]
+ },
+ "overview_max_cols": 12
+}

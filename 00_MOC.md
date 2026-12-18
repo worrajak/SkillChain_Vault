@@ -16,6 +16,7 @@ updated: 2026-12-03
 
 - [[SkillChain-RMUTL-Dashboard-Brief]] — เป้าหมาย + checklist + deliverables ของโครงการหลัก
 - [[UX-Fix-Log-2569-08]] — บันทึกงานแก้ UX + บั๊ก production ส.ค. 2569 · commit log · บทเรียน
+- [[SOP-SkillChain-2569-12]] — 🆕 SOP ทุกบทบาท ภาพรวม + ผังละเอียด 6 ช่วง (A3 PDF) อ่านจากโค้ดจริง
 - [[Pilot-Close-and-Mobile-Log-2569-09]] — 🆕 ปิดโครงการนำร่อง · ตัวเลขเทียบ KPI ง.9 · วิเคราะห์ว่าทำไมคนใช้น้อย · หน้าจัดการบนมือถือ · งานค้าง
 
 ## 🏠 2_Areas (ongoing)
